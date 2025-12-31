@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Happy New Year My Love 💜</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #1a002b, #2d004d);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+section {
+  padding: 80px 20px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.hidden { display: none; }
+
+h1 { color: #e6c7ff; font-size: 2.5rem; }
+h2 { color: #d9a6ff; }
+p { font-size: 1.05rem; line-height: 1.8; }
+
+button {
+  padding: 14px 26px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  background: #a855f7;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 15px #a855f7;
+  margin: 10px;
+}
+
+/* 🧩 GAME */
+.game {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(80px, 100px));
+  gap: 15px;
+  justify-content: center;
+}
+
+.card {
+  aspect-ratio: 1;
+  background: #7e22ce;
+  border-radius: 15px;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 💜 QUESTION */
+.choice-box {
+  background: rgba(255,255,255,0.08);
+  padding: 40px 20px;
+  border-radius: 25px;
+}
+
+.sad-cat {
+  font-size: 4rem;
+  margin-top: 20px;
+}
+
+/* 🌸 FLOWER */
+.flower {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 80px auto;
+  animation: float 4s ease-in-out infinite;
+}
+
+.petal {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, #c084fc, #7e22ce);
+  border-radius: 50%;
+}
+
+.petal:nth-child(1){top:0;left:30px;}
+.petal:nth-child(2){top:30px;left:60px;}
+.petal:nth-child(3){top:60px;left:30px;}
+.petal:nth-child(4){top:30px;left:0;}
+
+.center {
+  position:absolute;
+  top:35px;
+  left:35px;
+  width:50px;
+  height:50px;
+  background:gold;
+  border-radius:50%;
+  box-shadow:0 0 20px gold;
+}
+
+@keyframes float {
+  50% { transform: translateY(-15px); }
+}
+
+footer { padding: 40px; opacity: 0.8; }
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- SECTION 1 -->
+<section>
+<h1>Happy New Year, My Love 💜</h1>
+<p>A new year begins… and I wanted to start it by reminding you how much you mean to me.</p>
+<button onclick="startGame()">Solve the puzzle to proceed on the letter</button>
+</section>
+
+<!-- PUZZLE -->
+<section id="gameSection" class="hidden">
+<h2>Match all the cards 💜</h2>
+<div class="game" id="game"></div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="hidden">
+<h2>My Letter to You</h2>
+<p>
+Hi Baby,<br><br>
+I know a lot of things happened between us, both good and bad but I just want to say thank you for staying and believing in us. I love you so much and hoping to create more memories with you. I feel safe and happy when I'm around with you and I do not have any regrets being with you. Just to let you know that I will always choose you no matter, I will be here as always. I'm sorry for giving you doubts but I just want to say that everything is real. I'll be your safe space, if you are not feeling okay just let me know okay? and I will listen to your rants and problems. I did not expect us to be talking again but I'm very happy that we gave it a change at least. I love you so much <3
+<br><br>
+I love you from moon and back❤️
+</p>
+</section>
+
+<!-- QUESTION -->
+<section id="question" class="hidden">
+<div class="choice-box">
+<h2>Can I court you again? 💜</h2>
+<button onclick="yesAnswer()">Yes 💖</button>
+<button onclick="noAnswer()">No 💔</button>
+<div id="sadCat" class="sad-cat hidden">😿</div>
+</div>
+</section>
+
+<!-- FLOWER -->
+<section id="flowerSection" class="hidden">
+<h2>This flower is for you 💜</h2>
+<div class="flower">
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="center"></div>
+</div>
+</section>
+
+<footer>Made with love ✨</footer>
+
+<script>
+/* 🧩 GAME */
+const symbols = ["💜","💜","✨","✨","🌸","🌸"];
+let flipped = [], matched = 0;
+
+function startGame(){
+  document.getElementById("gameSection").classList.remove("hidden");
+  const game = document.getElementById("game");
+  game.innerHTML = "";
+  matched = 0;
+  symbols.sort(() => Math.random() - 0.5);
+
+  symbols.forEach(s => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.dataset.s = s;
+    c.onclick = () => flip(c);
+    game.appendChild(c);
+  });
+
+  game.scrollIntoView({behavior:"smooth"});
+}
+
+function flip(card){
+  if(flipped.length < 2 && !card.textContent){
+    card.textContent = card.dataset.s;
+    flipped.push(card);
+  }
+
+  if(flipped.length === 2){
+    setTimeout(() => {
+      if(flipped[0].dataset.s === flipped[1].dataset.s){
+        matched++;
+        if(matched === 3){
+          document.getElementById("letter").classList.remove("hidden");
+          document.getElementById("question").classList.remove("hidden");
+          document.getElementById("letter").scrollIntoView({behavior:"smooth"});
+        }
+      } else {
+        flipped.forEach(c => c.textContent = "");
+      }
+      flipped = [];
+    }, 700);
+  }
+}
+
+/* 💖 QUESTION */
+function noAnswer(){
+  document.getElementById("sadCat").classList.remove("hidden");
+}
+
+function yesAnswer(){
+  document.getElementById("question").classList.add("hidden");
+  document.getElementById("flowerSection").classList.remove("hidden");
+  document.getElementById("flowerSection").scrollIntoView({behavior:"smooth"});
+}
+
+/* 🎆 FIREWORKS */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+setInterval(()=>{
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<40;i++){
+    ctx.fillStyle="rgba(192,132,252,0.8)";
+    ctx.beginPath();
+    ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height/2,3,0,Math.PI*2);
+    ctx.fill();
+  }
+},300);
+</script>
+
+</body>
+</html>
